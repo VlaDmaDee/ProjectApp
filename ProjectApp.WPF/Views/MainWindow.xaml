@@ -1,0 +1,52 @@
+﻿<Window x:Class="ProjectApp.WPF.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:ProjectApp.WPF.Views"
+        Title="{Binding Title}" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+
+    <Grid>
+        <TabControl Margin="5">
+            <TabItem Header="Magazyny">
+                <views:WarehouseListView DataContext="{Binding WarehousesVM}"/>
+            </TabItem>
+
+            <TabItem Header="Produkty">
+                <views:ProductListView DataContext="{Binding ProductsVM}"/>
+            </TabItem>
+
+            <TabItem Header="Klienci">
+                <views:CustomerListView DataContext="{Binding CustomersVM}"/>
+            </TabItem>
+
+            <TabItem Header="Pracownicy" Visibility="{Binding CanManageEmployees, Converter={StaticResource BoolToVis}}">
+                <views:EmployeeListView DataContext="{Binding EmployeesVM}"/>
+            </TabItem>
+
+            <TabItem Header="Zamówienia">
+                <views:OrderListView DataContext="{Binding OrdersVM}"/>
+            </TabItem>
+
+            <TabItem Header="Stany Magazynowe">
+                <views:StockLevelListView DataContext="{Binding StockLevelsVM}"/>
+            </TabItem>
+
+            <TabItem Header="Listy Kompletacyjne">
+                <views:PickingListListView DataContext="{Binding PickingListsVM}"/>
+            </TabItem>
+
+            <TabItem Header="Użytkownicy" Visibility="{Binding CanManageUsers, Converter={StaticResource BoolToVis}}">
+                <views:UserListView DataContext="{Binding UsersVM}"/>
+            </TabItem>
+
+            <TabItem Header="Logi Systemowe" Visibility="{Binding CanViewLogs, Converter={StaticResource BoolToVis}}">
+                <views:AuditLogListView DataContext="{Binding AuditLogsVM}"/>
+            </TabItem>
+            
+        </TabControl>
+    </Grid>
+</Window>

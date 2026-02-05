@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="ProjectApp.WPF.Views.OrderListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="5">
+            <Button Content="Odśwież" Command="{Binding RefreshCommand}" Margin="0,0,5,0" Padding="5"/>
+            <Button Content="Nowe Zamówienie" Command="{Binding AddCommand}" Margin="0,0,5,0" Padding="5"/>
+            <Button Content="Edytuj Nagłówek" Command="{Binding EditCommand}" Margin="0,0,5,0" Padding="5"/>
+
+            <Button Content="Zarządzaj Pozycjami" Command="{Binding ManageItemsCommand}" Margin="0,0,5,0" Padding="5" FontWeight="Bold"/>
+
+            <Button Content="Usuń" Command="{Binding DeleteCommand}" Padding="5"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Orders}" 
+                  SelectedItem="{Binding SelectedOrder}"
+                  AutoGenerateColumns="False" IsReadOnly="True" Margin="5">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Data" Binding="{Binding OrderDate, StringFormat=d}" Width="Auto"/>
+                <DataGridTextColumn Header="Klient" Binding="{Binding Customer.CompanyName}" Width="Auto"/>
+
+                <DataGridTextColumn Header="Produkty" Binding="{Binding ProductsSummary}" Width="*"/>
+
+                <DataGridTextColumn Header="Wartość" Binding="{Binding TotalValue, StringFormat=C}" Width="Auto"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="Auto"/>
+                <DataGridTextColumn Header="Adres Dostawy" Binding="{Binding ShippingAddress}" Width="2*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid>
+</UserControl>
